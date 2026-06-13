@@ -1,0 +1,11 @@
+python3 -c "
+import scapy.all as scapy
+packets = scapy.rdpcap('challenge.pcap')
+flag = ''
+for p in packets:
+    if p.haslayer(scapy.ICMP) and p[scapy.ICMP].type == 8:
+        payload = bytes(p[scapy.ICMP].payload)
+        if payload:
+            flag += chr(payload[0])
+print('\nFlag:', flag)
+"
